@@ -8,6 +8,7 @@ const port = process.env.PORT || 4000; // Render provides PORT
 const app = createApp({
   apiRouter: require("./routes"),
   corsOrigin: process.env.CLIENT_ORIGIN || true, // set to the frontend URL in production
+  trustProxy: Number(process.env.TRUST_PROXY) || false, // set TRUST_PROXY=1 on Render
 });
 
 const server = app.listen(port, () =>
