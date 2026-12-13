@@ -113,6 +113,15 @@ module.exports = {
             description: "Wrong email or password",
             content: json(schema("Error")),
           },
+          401: {
+            description: "Wrong email or password",
+            content: json(schema("Error")),
+          },
+          429: {
+            description:
+              "Too many failed attempts from this client. See the Retry-After header",
+            content: json(schema("Error")),
+          },
         },
       },
     },
