@@ -1,9 +1,20 @@
-require("dotenv").config({ quiet: true });
+const fs = require("fs");
+const dotenv = require("dotenv");
 
-if (process.env.NODE_ENV === "production") {
+const test = dotenv.config({ path: ".env.test", quiet: true }).parsed;
+if (!test?.DATABASE_URL || !test?.JWT_SECRET) {
   throw new Error(
-    "Tests delete all rows and must never run with NODE_ENV=production",
+    "Create backend/.env.test with DATABASE_URL, DIRECT_URL and JWT_SECRET for a test database",
   );
 }
-if (!process.env.JWT_SECRET)
-  throw new Error("JWT_SECRET is not set in backend/.env");
+
+// Safety net: API tests delete every row, so refuse to run against the real database.
+const real = fs.existsSync(".env") ? dotenv.parse(fs.readFileSync(".env")) : {};
+if (
+  real.DATABASE_URL === test.DATABASE_URL ||
+  real.DIRECT_URL === test.DIRECT_URL
+) {
+  throw new Error(
+    ".env.test points at the same database as .env. Use a separate test database",
+  );
+}
