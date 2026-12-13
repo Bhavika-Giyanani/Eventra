@@ -2,10 +2,11 @@ const request = require("supertest");
 const { createApp } = require("../src/app");
 const { prisma, resetDb } = require("./helpers/db");
 const { createUser, bearer } = require("./helpers/auth");
+const { FUTURE, PAST, insertEvent } = require("./helpers/fixtures");
 
 const api = request(createApp({ apiRouter: require("../src/routes") }));
-const FUTURE = "2099-01-01T18:00:00.000Z";
-const PAST = "2000-01-01T18:00:00.000Z";
+// const FUTURE = "2099-01-01T18:00:00.000Z";
+// const PAST = "2000-01-01T18:00:00.000Z";
 
 const validEvent = {
   code: "RCK1",
@@ -18,19 +19,19 @@ const validEvent = {
 };
 
 /** Inserts an event directly, so tests can set up past or deleted events the API would not allow. */
-const insertEvent = ({ price = 500, dateTime = FUTURE, ...rest } = {}) =>
-  prisma.event.create({
-    data: {
-      code: "EVT",
-      name: "Event",
-      venue: "Venue",
-      category: "concert",
-      seats: 10,
-      ...rest,
-      dateTime: new Date(dateTime),
-      priceCents: Math.round(price * 100),
-    },
-  });
+// const insertEvent = ({ price = 500, dateTime = FUTURE, ...rest } = {}) =>
+//   prisma.event.create({
+//     data: {
+//       code: "EVT",
+//       name: "Event",
+//       venue: "Venue",
+//       category: "concert",
+//       seats: 10,
+//       ...rest,
+//       dateTime: new Date(dateTime),
+//       priceCents: Math.round(price * 100),
+//     },
+//   });
 
 let admin;
 let user;
