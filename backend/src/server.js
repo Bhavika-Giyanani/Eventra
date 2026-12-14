@@ -1,4 +1,5 @@
 require("dotenv").config();
+const path = require("path");
 const { createApp } = require("./app");
 const prisma = require("./config/prisma");
 
@@ -7,6 +8,7 @@ if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is not set in .env");
 const port = process.env.PORT || 4000; // Render provides PORT
 const app = createApp({
   apiRouter: require("./routes"),
+  staticDir: path.resolve(__dirname, "../../frontend/dist"),
   corsOrigin: process.env.CLIENT_ORIGIN || true, // set to the frontend URL in production
   trustProxy: Number(process.env.TRUST_PROXY) || false, // set TRUST_PROXY=1 on Render
 });

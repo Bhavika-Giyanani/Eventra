@@ -33,7 +33,7 @@ exports.book = async (userId, eventId, tickets) => {
       include: { event: true },
     });
     return toDto(booking);
-  });
+  }, { timeout: 15_000 });
 };
 
 exports.listForUser = async (userId) => {
