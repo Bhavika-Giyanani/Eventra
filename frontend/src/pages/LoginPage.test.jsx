@@ -40,7 +40,9 @@ describe("LoginPage", () => {
 
     await user.type(screen.getByLabelText(/email/i), "alice@example.com");
     await user.click(screen.getByRole("button", { name: /^sign in$/i }));
-    expect(screen.getByRole("alert")).toHaveTextContent(/password is required/i);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      /password is required/i,
+    );
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -54,7 +56,12 @@ describe("LoginPage", () => {
         headers: { get: () => "application/json" },
         json: async () => ({
           token: "jwt-token-abc",
-          user: { id: 2, name: "Alice", email: "alice@example.com", role: "USER" },
+          user: {
+            id: 2,
+            name: "Alice",
+            email: "alice@example.com",
+            role: "USER",
+          },
         }),
       })
       .mockResolvedValueOnce({
@@ -129,5 +136,95 @@ describe("LoginPage", () => {
 
     await user.click(screen.getByRole("button", { name: /show/i }));
     expect(passwordInput).toHaveAttribute("type", "text");
+  });
+
+  it("supports one-click evaluator login as Admin and redirects to Admin Overview", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        headers: { get: () => "application/json" },
+        json: async () => ({
+          token: "admin-demo-jwt",
+          user: {
+            id: 1,
+            name: "Eventra Admin",
+            email: "admin@example.com",
+            role: "ADMIN",
+          },
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        headers: { get: () => "application/json" },
+        json: async () => [],
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    renderAt(["/login"]);
+
+    await user.click(screen.getByRole("button", { name: /sign in as admin/i }));
+
+    expect(
+      await screen.findByRole("heading", { name: /admin overview/i }),
+    ).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/auth/login",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({
+          email: "admin@example.com",
+          password: "Password123@",
+        }),
+      }),
+    );
+  });
+
+  it("supports one-click evaluator login as User and redirects to Events", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        headers: { get: () => "application/json" },
+        json: async () => ({
+          token: "user-demo-jwt",
+          user: {
+            id: 2,
+            name: "Demo User",
+            email: "user@example.com",
+            role: "USER",
+          },
+        }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        headers: { get: () => "application/json" },
+        json: async () => [],
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    renderAt(["/login"]);
+
+    await user.click(screen.getByRole("button", { name: /sign in as user/i }));
+
+    expect(
+      await screen.findByRole("heading", { name: /upcoming events/i }),
+    ).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/auth/login",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({
+          email: "user@example.com",
+          password: "Password123@",
+        }),
+      }),
+    );
   });
 });

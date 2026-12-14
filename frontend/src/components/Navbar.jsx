@@ -21,22 +21,31 @@ export function Navbar() {
     <header className="sticky top-0 z-20 bg-white border-b border-slate-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
         <Link
-          to="/events"
+          to={isAdmin ? "/admin/overview" : "/events"}
           className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 rounded-sm"
         >
           Eventra
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-6 overflow-x-auto">
+        <nav
+          aria-label="Primary"
+          className="flex items-center gap-6 overflow-x-auto"
+        >
           <NavLink to="/events" className={navLinkClass}>
             Events
           </NavLink>
-          <NavLink to="/bookings" className={navLinkClass}>
-            My Bookings
-          </NavLink>
-          {isAdmin && (
-            <NavLink to="/admin" className={navLinkClass}>
-              Admin
+          {isAdmin ? (
+            <>
+              <NavLink to="/admin/overview" className={navLinkClass}>
+                Overview
+              </NavLink>
+              <NavLink to="/admin" end className={navLinkClass}>
+                Admin
+              </NavLink>
+            </>
+          ) : (
+            <NavLink to="/bookings" className={navLinkClass}>
+              My Bookings
             </NavLink>
           )}
         </nav>

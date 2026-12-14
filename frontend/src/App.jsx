@@ -1,9 +1,15 @@
 import { MotionConfig } from "motion/react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
-import { AdminRoute, GuestRoute, ProtectedRoute } from "./components/RouteGuards";
+import {
+  AdminRoute,
+  GuestRoute,
+  ProtectedRoute,
+  UserRoute,
+} from "./components/RouteGuards";
 import { SplashScreen } from "./components/SplashScreen";
 import { AuthProvider } from "./context/AuthProvider";
+import { AdminOverviewPage } from "./pages/AdminOverviewPage";
 import { AdminPage } from "./pages/AdminPage";
 import { BookingsPage } from "./pages/BookingsPage";
 import { EventsPage } from "./pages/EventsPage";
@@ -22,8 +28,11 @@ export function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
           <Route path="/events" element={<EventsPage />} />
-          <Route path="/bookings" element={<BookingsPage />} />
+          <Route element={<UserRoute />}>
+            <Route path="/bookings" element={<BookingsPage />} />
+          </Route>
           <Route element={<AdminRoute />}>
+            <Route path="/admin/overview" element={<AdminOverviewPage />} />
             <Route path="/admin" element={<AdminPage />} />
           </Route>
         </Route>
