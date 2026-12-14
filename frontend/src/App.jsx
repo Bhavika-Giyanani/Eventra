@@ -9,6 +9,7 @@ import {
 } from "./components/RouteGuards";
 import { SplashScreen } from "./components/SplashScreen";
 import { AuthProvider } from "./context/AuthProvider";
+import { ThemeProvider } from "./context/ThemeProvider";
 import { AdminOverviewPage } from "./pages/AdminOverviewPage";
 import { AdminPage } from "./pages/AdminPage";
 import { BookingsPage } from "./pages/BookingsPage";
@@ -45,13 +46,15 @@ export function AppRoutes() {
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <SplashScreen />
-      <BrowserRouter>
-        <AuthProvider>
-          <AppRoutes />
-        </AuthProvider>
-      </BrowserRouter>
-    </MotionConfig>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <SplashScreen />
+        <BrowserRouter>
+          <AuthProvider>
+            <AppRoutes />
+          </AuthProvider>
+        </BrowserRouter>
+      </MotionConfig>
+    </ThemeProvider>
   );
 }

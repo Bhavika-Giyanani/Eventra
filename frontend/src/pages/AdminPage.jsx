@@ -61,7 +61,8 @@ export function AdminPage() {
         ? prev.map((e) => (e.id === saved.id ? saved : e))
         : [...prev, saved];
       return next.sort(
-        (a, b) => new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime(),
+        (a, b) =>
+          new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime(),
       );
     });
     setNotice(
@@ -142,19 +143,19 @@ export function AdminPage() {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-slate-900">
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
             Event Management
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Create upcoming events, update schedules, top up seat inventory, or remove
-            cancelled listings.
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Create upcoming events, update schedules, top up seat inventory, or
+            remove cancelled listings.
           </p>
         </div>
 
         <button
           type="button"
           onClick={openCreate}
-          className="min-h-10 px-4 py-2 rounded-lg bg-blue-700 text-white text-sm font-medium hover:bg-blue-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="min-h-10 px-4 py-2 rounded-lg bg-blue-700 dark:bg-blue-600 text-white text-sm font-medium hover:bg-blue-800 dark:hover:bg-blue-500 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           Add event
         </button>
@@ -163,29 +164,37 @@ export function AdminPage() {
       {!loading && (
         <section
           aria-label="Inventory summary"
-          className="bg-white border border-slate-200 rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200"
+          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800"
         >
           <div className="p-5">
-            <span className="text-xs text-slate-500">Upcoming events</span>
-            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              Upcoming events
+            </span>
+            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
               {stats.totalEvents}
             </p>
           </div>
           <div className="p-5">
-            <span className="text-xs text-slate-500">Available seats</span>
-            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              Available seats
+            </span>
+            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
               {stats.totalSeats}
             </p>
           </div>
           <div className="p-5">
-            <span className="text-xs text-slate-500">Sold-out events</span>
-            <p className="mt-1 font-mono text-2xl font-semibold text-amber-700 tabular-nums">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              Sold-out events
+            </span>
+            <p className="mt-1 font-mono text-2xl font-semibold text-amber-700 dark:text-amber-400 tabular-nums">
               {stats.soldOut}
             </p>
           </div>
           <div className="p-5">
-            <span className="text-xs text-slate-500">Active categories</span>
-            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              Active categories
+            </span>
+            <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
               {stats.activeCategories}
             </p>
           </div>
@@ -195,13 +204,13 @@ export function AdminPage() {
       {!loading && stats.byCategory.length > 0 && (
         <section
           aria-label="Seat inventory by category"
-          className="bg-white border border-slate-200 rounded-xl p-6 space-y-4"
+          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs p-6 space-y-4"
         >
           <div className="flex items-baseline justify-between gap-4">
-            <h2 className="font-display text-base font-semibold text-slate-900">
+            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-50">
               Seat inventory by category
             </h2>
-            <span className="text-xs text-slate-500 tabular-nums">
+            <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
               {stats.totalSeats} total open seats
             </span>
           </div>
@@ -209,23 +218,23 @@ export function AdminPage() {
             {stats.byCategory.map((row) => (
               <div key={row.category} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-slate-700">
+                  <span className="font-medium text-slate-700 dark:text-slate-200">
                     {row.label}{" "}
-                    <span className="text-slate-400 font-normal">
+                    <span className="text-slate-400 dark:text-slate-500 font-normal">
                       ({row.count} {row.count === 1 ? "event" : "events"})
                     </span>
                   </span>
-                  <span className="font-mono text-slate-700 tabular-nums">
+                  <span className="font-mono text-slate-700 dark:text-slate-300 tabular-nums">
                     {row.seats} seats
                   </span>
                 </div>
-                <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                   <motion.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: row.seats / stats.maxSeats }}
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     style={{ transformOrigin: "left center" }}
-                    className="h-full bg-blue-700 rounded-full"
+                    className="h-full bg-blue-700 dark:bg-blue-500 rounded-full"
                   />
                 </div>
               </div>
@@ -237,13 +246,13 @@ export function AdminPage() {
       {notice && (
         <div
           role="status"
-          className="rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-sm text-emerald-900 flex items-center justify-between gap-4"
+          className="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/40 px-5 py-3.5 text-sm text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-4"
         >
           <span>{notice}</span>
           <button
             type="button"
             onClick={() => setNotice("")}
-            className="text-xs font-medium text-emerald-700 hover:text-emerald-900 cursor-pointer"
+            className="text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-200 cursor-pointer"
           >
             Dismiss
           </button>
@@ -253,13 +262,13 @@ export function AdminPage() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-5 py-3.5 text-sm text-red-800 flex items-center justify-between gap-4"
+          className="rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 px-5 py-3.5 text-sm text-red-800 dark:text-red-300 flex items-center justify-between gap-4"
         >
           <span>{error}</span>
           <button
             type="button"
             onClick={() => setError("")}
-            className="text-xs font-medium text-red-700 hover:text-red-900 cursor-pointer"
+            className="text-xs font-medium text-red-700 dark:text-red-400 hover:text-red-900 dark:hover:text-red-200 cursor-pointer"
           >
             Dismiss
           </button>
@@ -269,34 +278,37 @@ export function AdminPage() {
       {loading ? (
         <div
           aria-label="Loading admin events"
-          className="bg-white border border-slate-200 rounded-xl p-6 space-y-4 animate-pulse"
+          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4 animate-pulse"
         >
           {[1, 2, 3].map((slot) => (
-            <div key={slot} className="h-10 bg-slate-100 rounded" />
+            <div
+              key={slot}
+              className="h-10 bg-slate-100 dark:bg-slate-800/70 rounded"
+            />
           ))}
         </div>
       ) : events.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-12 text-center">
-          <h2 className="font-display text-lg font-semibold text-slate-900">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-12 text-center">
+          <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50">
             No upcoming events
           </h2>
-          <p className="mt-1.5 text-sm text-slate-600">
+          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
             Publish your first event to make tickets available for booking.
           </p>
           <button
             type="button"
             onClick={openCreate}
-            className="mt-5 min-h-10 px-5 py-2 rounded-lg bg-blue-700 text-white text-sm font-medium hover:bg-blue-800 cursor-pointer"
+            className="mt-5 min-h-10 px-5 py-2 rounded-lg bg-blue-700 dark:bg-blue-600 text-white text-sm font-medium hover:bg-blue-800 dark:hover:bg-blue-500 transition-colors cursor-pointer"
           >
             Add first event
           </button>
         </div>
       ) : (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-600">
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-xs font-medium text-slate-600 dark:text-slate-300">
                   <th className="py-3 px-4">Code</th>
                   <th className="py-3 px-4">Event</th>
                   <th className="py-3 px-4">Category</th>
@@ -306,7 +318,7 @@ export function AdminPage() {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 text-sm">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
                 {events.map((event) => {
                   const addingSeats = seatsTargetId === event.id;
                   const confirmingDelete = deleteTargetId === event.id;
@@ -314,31 +326,33 @@ export function AdminPage() {
                   return (
                     <tr
                       key={event.id}
-                      className="hover:bg-slate-50/70 transition-colors"
+                      className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
                     >
-                      <td className="py-3.5 px-4 font-mono text-xs font-medium text-slate-700 whitespace-nowrap">
+                      <td className="py-3.5 px-4 font-mono text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
                         {event.code}
                       </td>
                       <td className="py-3.5 px-4 min-w-52">
-                        <div className="font-medium text-slate-900">
+                        <div className="font-medium text-slate-900 dark:text-slate-100">
                           {event.name}
                         </div>
-                        <div className="text-xs text-slate-500">
+                        <div className="text-xs text-slate-500 dark:text-slate-400">
                           {event.venue}
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 whitespace-nowrap">
                         {CATEGORY_LABELS[event.category] || event.category}
                       </td>
-                      <td className="py-3.5 px-4 text-slate-600 tabular-nums whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 tabular-nums whitespace-nowrap">
                         {formatDateTime(event.dateTime)}
                       </td>
-                      <td className="py-3.5 px-4 text-right font-mono tabular-nums text-slate-900 whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-right font-mono tabular-nums text-slate-900 dark:text-slate-100 whitespace-nowrap">
                         {formatCurrency(event.price)}
                       </td>
                       <td
                         className={`py-3.5 px-4 text-right font-mono font-semibold tabular-nums whitespace-nowrap ${
-                          event.seats === 0 ? "text-red-700" : "text-slate-900"
+                          event.seats === 0
+                            ? "text-red-700 dark:text-red-400"
+                            : "text-slate-900 dark:text-slate-100"
                         }`}
                       >
                         {event.seats}
@@ -362,19 +376,19 @@ export function AdminPage() {
                               step="1"
                               value={seatsInput}
                               onChange={(e) => setSeatsInput(e.target.value)}
-                              className="w-20 min-h-9 rounded-md border border-slate-300 px-2 py-1 text-xs font-mono tabular-nums text-slate-900"
+                              className="w-20 min-h-9 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2 py-1 text-xs font-mono tabular-nums text-slate-900 dark:text-slate-100 focus:border-blue-700 dark:focus:border-blue-500 focus:outline-none"
                             />
                             <button
                               type="submit"
                               disabled={seatsSubmitting}
-                              className="min-h-9 px-2.5 py-1 rounded-md bg-blue-700 text-white text-xs font-medium hover:bg-blue-800 disabled:opacity-60 cursor-pointer"
+                              className="min-h-9 px-2.5 py-1 rounded-md bg-blue-700 dark:bg-blue-600 text-white text-xs font-medium hover:bg-blue-800 dark:hover:bg-blue-500 disabled:opacity-60 transition-colors cursor-pointer"
                             >
                               {seatsSubmitting ? "Adding..." : "Save"}
                             </button>
                             <button
                               type="button"
                               onClick={() => setSeatsTargetId(null)}
-                              className="min-h-9 px-2 py-1 rounded-md border border-slate-300 text-xs text-slate-600 hover:bg-slate-50 cursor-pointer"
+                              className="min-h-9 px-2 py-1 rounded-md border border-slate-300 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -385,15 +399,17 @@ export function AdminPage() {
                               type="button"
                               disabled={deleteSubmitting}
                               onClick={() => handleDelete(event)}
-                              className="min-h-9 px-2.5 py-1 rounded-md bg-red-600 text-white text-xs font-medium hover:bg-red-700 disabled:opacity-60 cursor-pointer"
+                              className="min-h-9 px-2.5 py-1 rounded-md bg-red-600 text-white text-xs font-medium hover:bg-red-700 disabled:opacity-60 transition-colors cursor-pointer"
                             >
-                              {deleteSubmitting ? "Deleting..." : "Confirm delete"}
+                              {deleteSubmitting
+                                ? "Deleting..."
+                                : "Confirm delete"}
                             </button>
                             <button
                               type="button"
                               disabled={deleteSubmitting}
                               onClick={() => setDeleteTargetId(null)}
-                              className="min-h-9 px-2 py-1 rounded-md border border-slate-300 text-xs text-slate-600 hover:bg-slate-50 cursor-pointer"
+                              className="min-h-9 px-2 py-1 rounded-md border border-slate-300 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -407,14 +423,14 @@ export function AdminPage() {
                                 setSeatsTargetId(event.id);
                                 setSeatsInput("25");
                               }}
-                              className="min-h-9 px-2.5 py-1 rounded-md border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                              className="min-h-9 px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                             >
                               Add seats
                             </button>
                             <button
                               type="button"
                               onClick={() => openEdit(event)}
-                              className="min-h-9 px-2.5 py-1 rounded-md border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                              className="min-h-9 px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                             >
                               Edit
                             </button>
@@ -424,7 +440,7 @@ export function AdminPage() {
                                 setSeatsTargetId(null);
                                 setDeleteTargetId(event.id);
                               }}
-                              className="min-h-9 px-2.5 py-1 rounded-md border border-red-200 text-xs font-medium text-red-700 hover:bg-red-50 cursor-pointer"
+                              className="min-h-9 px-2.5 py-1 rounded-md border border-red-200 dark:border-red-900/60 text-xs font-medium text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
                             >
                               Delete
                             </button>
