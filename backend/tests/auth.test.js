@@ -62,17 +62,36 @@ describe("POST /api/auth/register", () => {
 describe("POST /api/auth/login", () => {
   beforeEach(register);
 
-  it("returns a signed token carrying the user id and role", async () => {
+  it("sets an HttpOnly cookie and returns the public user", async () => {
     const res = await login({
       email: "Alice@Example.com",
       password: alice.password,
     });
     expect(res.status).toBe(200);
     expect(res.body.user).toMatchObject({ email: alice.email, role: "USER" });
-    expect(jwt.verify(res.body.token, process.env.JWT_SECRET)).toMatchObject({
-      id: res.body.user.id,
-      role: "USER",
-    });
+    expect(res.body).not.toHaveProperty("token");
+    const cookie = res.headers["set-cookie"]?.[0];
+    expect(cookie).toContain("eventra_token=");
+    expect(cookie).toContain("HttpOnly");
+    expect(cookie).toContain("SameSite=Lax");
+  });
+
+  it("returns the current user and clears the cookie on logout", async () => {
+    await login();
+    const loginRes = await login();
+    const cookie = loginRes.headers["set-cookie"][0].split(";")[0];
+
+    const me = await api
+      .get("/api/auth/me")
+      .set("Cookie", cookie);
+    expect(me.status).toBe(200);
+    expect(me.body.user.email).toBe(alice.email);
+
+    const logout = await api
+      .post("/api/auth/logout")
+      .set("Cookie", cookie);
+    expect(logout.status).toBe(204);
+    expect(logout.headers["set-cookie"][0]).toContain("eventra_token=");
   });
 
   it("gives the same error for a wrong password and an unknown email", async () => {

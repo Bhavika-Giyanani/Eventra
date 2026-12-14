@@ -1,4 +1,5 @@
-const SESSION_KEY = "eventra_session";
+const SESSION_KEY = "eventra_user";
+let inMemorySession = null;
 
 /**
  * HTTP error raised by the API client so UI forms can display the exact
@@ -20,23 +21,29 @@ export function setUnauthorizedHandler(handler) {
 }
 
 export function loadSession() {
+  if (inMemorySession) return inMemorySession;
   try {
-    const raw = localStorage.getItem(SESSION_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (!parsed?.token || !parsed?.user) return null;
-    return parsed;
+    const user = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+    if (!user?.id || !user?.role) return null;
+    inMemorySession = { user };
+    return inMemorySession;
   } catch {
     return null;
   }
 }
 
 export function saveSession(session) {
-  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  inMemorySession = session?.user ? { user: session.user } : null;
+  if (inMemorySession) {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session.user));
+  } else {
+    sessionStorage.removeItem(SESSION_KEY);
+  }
 }
 
 export function clearSession() {
-  localStorage.removeItem(SESSION_KEY);
+  inMemorySession = null;
+  sessionStorage.removeItem(SESSION_KEY);
 }
 
 function getBaseUrl() {
@@ -46,16 +53,10 @@ function getBaseUrl() {
 
 /**
  * Performs a JSON request against the backend API.
- * Automatically attaches the stored Bearer token when present and notifies
- * the auth layer if an authenticated request is rejected with 401.
+ * Sends authentication cookies and notifies the auth layer on 401.
  */
 export async function request(path, { method = "GET", body, auth = true } = {}) {
   const headers = { Accept: "application/json" };
-  const session = auth ? loadSession() : null;
-
-  if (session?.token) {
-    headers.Authorization = `Bearer ${session.token}`;
-  }
   if (body !== undefined) {
     headers["Content-Type"] = "application/json";
   }
@@ -63,6 +64,7 @@ export async function request(path, { method = "GET", body, auth = true } = {}) 
   const response = await fetch(`${getBaseUrl()}${path}`, {
     method,
     headers,
+    credentials: "include",
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
 
@@ -76,7 +78,7 @@ export async function request(path, { method = "GET", body, auth = true } = {}) 
     : await response.json?.().catch(() => null);
 
   if (!response.ok) {
-    if (response.status === 401 && session?.token) {
+    if (response.status === 401) {
       clearSession();
       unauthorizedHandler?.();
     }
@@ -92,6 +94,8 @@ export const authApi = {
     request("/api/auth/register", { method: "POST", body: data, auth: false }),
   login: (credentials) =>
     request("/api/auth/login", { method: "POST", body: credentials, auth: false }),
+  me: () => request("/api/auth/me", { method: "GET" }),
+  logout: () => request("/api/auth/logout", { method: "POST" }),
 };
 
 export const eventsApi = {

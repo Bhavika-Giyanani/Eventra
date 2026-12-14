@@ -95,7 +95,6 @@ describe("LoginPage", () => {
       }),
     );
     expect(loadSession()).toEqual({
-      token: "jwt-token-abc",
       user: { id: 2, name: "Alice", email: "alice@example.com", role: "USER" },
     });
   });

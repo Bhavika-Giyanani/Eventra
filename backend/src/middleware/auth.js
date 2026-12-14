@@ -1,9 +1,18 @@
 const jwt = require("jsonwebtoken");
 const { HttpError } = require("../utils/errors");
 
-/** Verifies the Bearer token and exposes { id, role } as req.user. */
+/** Verifies the HttpOnly cookie or an API Bearer token and exposes { id, role }. */
 function authenticate(req, res, next) {
-  const token = (req.headers.authorization || "").replace(/^Bearer /, "");
+  const cookieHeader = req.headers.cookie || "";
+  const cookieMatch = cookieHeader
+    .split(";")
+    .map((part) => part.trim())
+    .find((part) => part.startsWith("eventra_token="));
+  const cookieToken = cookieMatch
+    ? decodeURIComponent(cookieMatch.slice("eventra_token=".length))
+    : null;
+  const bearerToken = (req.headers.authorization || "").replace(/^Bearer\s+/, "");
+  const token = cookieToken || bearerToken;
   try {
     const { id, role } = jwt.verify(token, process.env.JWT_SECRET);
     req.user = { id, role };

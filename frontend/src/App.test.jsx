@@ -39,10 +39,10 @@ beforeEach(() => {
 });
 
 describe("App routing and role guards", () => {
-  it("redirects unauthenticated visitors from protected routes to /login", () => {
+  it("redirects unauthenticated visitors from protected routes to /login", async () => {
     renderApp("/events");
     expect(
-      screen.getByRole("heading", { name: /sign in/i }),
+      await screen.findByRole("heading", { name: /sign in/i }),
     ).toBeInTheDocument();
   });
 
@@ -103,7 +103,7 @@ describe("App routing and role guards", () => {
     await user.click(screen.getByRole("button", { name: /sign out/i }));
 
     expect(
-      screen.getByRole("heading", { name: /sign in/i }),
+      await screen.findByRole("heading", { name: /sign in/i }),
     ).toBeInTheDocument();
     expect(loadSession()).toBeNull();
   });

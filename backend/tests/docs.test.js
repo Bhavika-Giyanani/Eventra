@@ -7,6 +7,7 @@ const PUBLIC = [
   "GET /health",
   "POST /api/auth/register",
   "POST /api/auth/login",
+  "POST /api/auth/logout",
 ];
 const ADMIN = [
   "POST /api/events",
@@ -15,6 +16,7 @@ const ADMIN = [
   "POST /api/events/{id}/add-seats",
 ];
 const OTHER = [
+  "GET /api/auth/me",
   "GET /api/events",
   "GET /api/events/search",
   "POST /api/events/{id}/book",

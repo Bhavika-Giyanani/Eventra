@@ -24,7 +24,7 @@ function createApp({
   // Behind a proxy such as Render, trust its X-Forwarded-For so each client gets its own rate limit.
   app.set("trust proxy", trustProxy);
   app.use(helmet());
-  app.use(cors({ origin: corsOrigin }));
+  app.use(cors({ origin: corsOrigin, credentials: true }));
   app.use(express.json());
 
   app.get("/health", (req, res) => res.json({ status: "ok" }));

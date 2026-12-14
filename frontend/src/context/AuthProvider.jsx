@@ -9,13 +9,14 @@ import {
 import { AuthContext } from "./authContext";
 
 /**
- * Holds the authenticated user session and keeps it synced with localStorage.
+ * Holds the authenticated user in memory; the JWT is kept in an HttpOnly cookie.
  * Automatically clears state if the API rejects an existing token with 401.
  */
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(() => loadSession());
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    await authApi.logout().catch(() => {});
     clearSession();
     setSession(null);
   }, []);
@@ -27,10 +28,10 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (credentials) => {
     const data = await authApi.login(credentials);
-    const next = { token: data.token, user: data.user };
-    saveSession(next);
-    setSession(next);
-    return next;
+    const session = { user: data.user };
+    saveSession(session);
+    setSession(session);
+    return session;
   }, []);
 
   const register = useCallback(async (details) => {
@@ -39,9 +40,8 @@ export function AuthProvider({ children }) {
 
   const value = useMemo(
     () => ({
-      token: session?.token || null,
       user: session?.user || null,
-      isAuthenticated: Boolean(session?.token && session?.user),
+      isAuthenticated: Boolean(session?.user),
       isAdmin: session?.user?.role === "ADMIN",
       login,
       register,

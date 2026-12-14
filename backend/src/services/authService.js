@@ -30,3 +30,9 @@ exports.login = async (body) => {
   );
   return { token, user: toPublic(user) };
 };
+
+exports.me = async (userId) => {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user) throw new HttpError(401, "Authentication required");
+  return toPublic(user);
+};

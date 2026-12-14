@@ -100,7 +100,7 @@ module.exports = {
     "/api/auth/login": {
       post: {
         tags: ["Auth"],
-        summary: "Log in and receive a JWT",
+        summary: "Log in and set an HttpOnly JWT cookie",
         security: [],
         requestBody: requestBody(schema("LoginInput"), {
           email: "alice@example.com",
@@ -113,15 +113,32 @@ module.exports = {
             description: "Wrong email or password",
             content: json(schema("Error")),
           },
-          401: {
-            description: "Wrong email or password",
-            content: json(schema("Error")),
-          },
           429: {
             description:
               "Too many failed attempts from this client. See the Retry-After header",
             content: json(schema("Error")),
           },
+        },
+      },
+    },
+    "/api/auth/me": {
+      get: {
+        tags: ["Auth"],
+        summary: "Get the current authenticated user",
+        responses: {
+          200: ok("Current user", schema("AuthResponse")),
+          ...loggedIn,
+        },
+      },
+    },
+    "/api/auth/logout": {
+      post: {
+        tags: ["Auth"],
+        summary: "Clear the authentication cookie",
+        security: [],
+        responses: {
+          204: { description: "Logged out" },
+          ...loggedIn,
         },
       },
     },
@@ -286,7 +303,7 @@ module.exports = {
       },
       AuthResponse: {
         type: "object",
-        properties: { token: { type: "string" }, user: schema("User") },
+        properties: { user: schema("User") },
       },
       EventDetails: {
         type: "object",

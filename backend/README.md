@@ -56,6 +56,20 @@ prisma/         schema and migrations
 - **Login** is rate limited per client (10 failed attempts per 15 minutes). The counter is in memory, which suits a single instance.
 - Admins are created with the seed script. Public registration only creates normal users.
 
-## Deployment (Render)
-Build: `npm install --include=dev && npx prisma generate && npx prisma migrate deploy`. Start: `npm start`.
-If migrations cannot reach Supabase, use the session pooler URL for `DIRECT_URL` (the direct host is IPv6 only).
+## Deployment (Render, same frontend and API URL)
+
+The backend serves the production frontend build at `/`, while the API and docs
+remain at `/api` and `/api/docs`. Update the existing Render web service:
+
+- Root Directory: repository root (leave it blank).
+- Build Command:
+  `npm ci --prefix backend --include=dev && npm ci --prefix frontend && npm run build --prefix frontend && cd backend && npx prisma generate && npx prisma migrate deploy`
+- Start Command: `cd backend && npm start`
+- `CLIENT_ORIGIN`: `https://eventra-2n9l.onrender.com`
+- `TRUST_PROXY`: `1` (Render sits behind a proxy; this lets rate limiting use the client IP).
+- Leave `VITE_API_URL` unset so the frontend calls `/api` on the same origin.
+
+Keep the existing database and JWT environment variables on the Render service.
+If migrations cannot reach Supabase, use the session pooler URL for `DIRECT_URL`
+(the direct host is IPv6 only). Do not create a separate Render Static Site if
+the frontend must use the existing backend URL.

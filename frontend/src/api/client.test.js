@@ -19,7 +19,7 @@ function mockJsonResponse(body, status = 200) {
 }
 
 describe("API client", () => {
-  it("attaches the stored Bearer token to authenticated requests", async () => {
+  it("includes cookies on authenticated requests", async () => {
     saveSession({
       token: "jwt-123",
       user: { id: 1, name: "Alice", email: "alice@example.com", role: "USER" },
@@ -34,8 +34,9 @@ describe("API client", () => {
       expect.objectContaining({
         method: "GET",
         headers: expect.objectContaining({
-          Authorization: "Bearer jwt-123",
+          Accept: "application/json",
         }),
+        credentials: "include",
       }),
     );
   });
