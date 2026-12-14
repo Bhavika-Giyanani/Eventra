@@ -51,7 +51,7 @@ function BookingDialogContent({ event, onClose, onBooked }) {
       onClick={(e) => {
         if (e.target === e.currentTarget && !submitting) onClose();
       }}
-      className="fixed inset-0 z-40 bg-slate-950/60 dark:bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-40 bg-ink-950/60 dark:bg-ink-950/80 backdrop-blur-xs flex items-center justify-center p-4"
     >
       <motion.div
         role="dialog"
@@ -61,22 +61,22 @@ function BookingDialogContent({ event, onClose, onBooked }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 8 }}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-md overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl"
+        className="w-full max-w-md overflow-hidden bg-[#FDFDFD] dark:bg-ink-900 border border-brand-700/15 dark:border-ink-800 rounded-xl shadow-2xl"
       >
         <div
-          className="h-1 w-full bg-blue-700 dark:bg-blue-500"
+          className="h-1 w-full bg-brand-700 dark:bg-lime-300"
           aria-hidden="true"
         />
 
         <div className="p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-mono text-brand-700 dark:text-brand-400">
                 {event.code}
               </p>
               <h2
                 id="booking-modal-title"
-                className="font-display text-xl font-semibold text-slate-900 dark:text-slate-50 mt-0.5"
+                className="font-display text-xl font-semibold text-ink-950 dark:text-[#F1F1F2] mt-0.5"
               >
                 {event.name}
               </h2>
@@ -86,13 +86,13 @@ function BookingDialogContent({ event, onClose, onBooked }) {
               onClick={onClose}
               disabled={submitting}
               aria-label="Close booking dialog"
-              className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-ink-950 dark:hover:text-[#F1F1F2] hover:bg-brand-50 dark:hover:bg-ink-800 transition-colors cursor-pointer"
             >
               ×
             </button>
           </div>
 
-          <div className="mt-3 text-sm text-slate-600 dark:text-slate-300 space-y-1 pb-4 border-b border-dashed border-slate-200 dark:border-slate-800">
+          <div className="mt-3 text-sm text-slate-600 dark:text-slate-300 space-y-1 pb-4 border-b border-dashed border-brand-700/15 dark:border-ink-800">
             <p>{event.venue}</p>
             <p className="tabular-nums">{formatDateTime(event.dateTime)}</p>
             <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -124,7 +124,7 @@ function BookingDialogContent({ event, onClose, onBooked }) {
                   aria-label="Decrease tickets"
                   disabled={tickets <= 1 || submitting}
                   onClick={() => setTickets((t) => Math.max(1, Number(t) - 1))}
-                  className="min-h-11 min-w-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  className="min-h-11 min-w-11 rounded-lg border border-slate-300 dark:border-ink-700 bg-[#FDFDFD] dark:bg-ink-950 text-ink-950 dark:text-[#F1F1F2] font-medium hover:bg-brand-50 dark:hover:bg-ink-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   −
                 </button>
@@ -136,7 +136,7 @@ function BookingDialogContent({ event, onClose, onBooked }) {
                   max={event.seats}
                   value={tickets}
                   onChange={(e) => setTickets(e.target.value)}
-                  className="flex-1 min-h-11 text-center font-mono tabular-nums rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-700 dark:focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-700/20 dark:focus:ring-blue-500/25"
+                  className="flex-1 min-h-11 text-center font-mono tabular-nums rounded-lg border border-slate-300 dark:border-ink-700 bg-[#FDFDFD] dark:bg-ink-950 px-3 py-2 text-sm text-ink-950 dark:text-[#F1F1F2] focus:border-brand-700 dark:focus:border-lime-300 focus:outline-none focus:ring-2 focus:ring-brand-700/20 dark:focus:ring-lime-300/20"
                 />
                 <button
                   type="button"
@@ -145,18 +145,18 @@ function BookingDialogContent({ event, onClose, onBooked }) {
                   onClick={() =>
                     setTickets((t) => Math.min(event.seats, Number(t) + 1))
                   }
-                  className="min-h-11 min-w-11 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  className="min-h-11 min-w-11 rounded-lg border border-slate-300 dark:border-ink-700 bg-[#FDFDFD] dark:bg-ink-950 text-ink-950 dark:text-[#F1F1F2] font-medium hover:bg-brand-50 dark:hover:bg-ink-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   +
                 </button>
               </div>
             </div>
 
-            <div className="flex items-center justify-between py-3 px-4 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
-              <span className="text-sm text-slate-600 dark:text-slate-300">
+            <div className="flex items-center justify-between py-3 px-4 rounded-lg bg-brand-50/75 dark:bg-ink-800/75 border border-brand-700/15 dark:border-ink-700">
+              <span className="text-sm text-slate-700 dark:text-slate-300">
                 Total payable
               </span>
-              <span className="font-mono text-lg font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
+              <span className="font-mono text-lg font-semibold text-brand-700 dark:text-lime-300 tabular-nums">
                 {formatCurrency(
                   Math.max(0, Number(tickets) || 0) * Number(event.price || 0),
                 )}
@@ -168,14 +168,14 @@ function BookingDialogContent({ event, onClose, onBooked }) {
                 type="button"
                 onClick={onClose}
                 disabled={submitting}
-                className="min-h-10 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="min-h-10 px-4 py-2 rounded-lg border border-slate-300 dark:border-ink-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-ink-800 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-10 px-5 py-2 rounded-lg bg-blue-700 dark:bg-blue-600 text-white text-sm font-medium hover:bg-blue-800 dark:hover:bg-blue-500 disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="min-h-10 px-5 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white dark:bg-lime-300 dark:hover:bg-lime-400 dark:text-ink-950 text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 {submitting ? "Booking..." : "Confirm booking"}
               </button>

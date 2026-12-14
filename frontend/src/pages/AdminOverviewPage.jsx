@@ -112,7 +112,7 @@ export function AdminOverviewPage() {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-ink-950 dark:text-[#F1F1F2]">
             Admin Overview
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -123,7 +123,7 @@ export function AdminOverviewPage() {
 
         <Link
           to="/admin"
-          className="min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-lg bg-blue-700 dark:bg-blue-600 text-white text-sm font-medium hover:bg-blue-800 dark:hover:bg-blue-500 transition-colors whitespace-nowrap shrink-0"
+          className="min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white dark:bg-lime-300 dark:hover:bg-lime-400 dark:text-ink-950 text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
         >
           Manage events
         </Link>
@@ -132,13 +132,13 @@ export function AdminOverviewPage() {
       {notice && (
         <div
           role="status"
-          className="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/40 px-5 py-3.5 text-sm text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-4"
+          className="rounded-xl border border-brand-700/20 dark:border-lime-300/30 bg-brand-50 dark:bg-brand-700/25 px-5 py-3.5 text-sm text-brand-900 dark:text-brand-50 flex items-center justify-between gap-4"
         >
           <span>{notice}</span>
           <button
             type="button"
             onClick={() => setNotice("")}
-            className="text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-200 cursor-pointer"
+            className="text-xs font-medium text-brand-700 dark:text-lime-300 hover:text-brand-900 dark:hover:text-white cursor-pointer"
           >
             Dismiss
           </button>
@@ -159,23 +159,23 @@ export function AdminOverviewPage() {
           aria-label="Loading admin overview"
           className="space-y-6 animate-pulse"
         >
-          <div className="h-24 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl" />
+          <div className="h-24 bg-[#FDFDFD] dark:bg-ink-900 border border-brand-700/15 dark:border-ink-800 rounded-xl" />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="h-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl" />
-            <div className="h-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl" />
+            <div className="h-64 bg-[#FDFDFD] dark:bg-ink-900 border border-brand-700/15 dark:border-ink-800 rounded-xl" />
+            <div className="h-64 bg-[#FDFDFD] dark:bg-ink-900 border border-brand-700/15 dark:border-ink-800 rounded-xl" />
           </div>
         </div>
       ) : (
         <>
           <section
             aria-label="Key inventory metrics"
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800"
+            className="bg-[#FDFDFD] dark:bg-ink-900 border border-brand-700/15 dark:border-ink-800 rounded-xl shadow-xs grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-brand-700/12 dark:divide-ink-800"
           >
             <div className="p-5">
               <span className="text-xs text-slate-500 dark:text-slate-400">
                 Upcoming events
               </span>
-              <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
+              <p className="mt-1 font-mono text-2xl font-semibold text-ink-950 dark:text-[#F1F1F2] tabular-nums">
                 {metrics.totalEvents}
               </p>
             </div>
@@ -183,7 +183,7 @@ export function AdminOverviewPage() {
               <span className="text-xs text-slate-500 dark:text-slate-400">
                 Open seats
               </span>
-              <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
+              <p className="mt-1 font-mono text-2xl font-semibold text-ink-950 dark:text-[#F1F1F2] tabular-nums">
                 {metrics.totalSeats}
               </p>
             </div>
@@ -191,7 +191,7 @@ export function AdminOverviewPage() {
               <span className="text-xs text-slate-500 dark:text-slate-400">
                 Open inventory value
               </span>
-              <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
+              <p className="mt-1 font-mono text-2xl font-semibold text-ink-950 dark:text-[#F1F1F2] tabular-nums">
                 {formatCurrency(metrics.inventoryValue)}
               </p>
             </div>
@@ -202,8 +202,8 @@ export function AdminOverviewPage() {
               <p
                 className={`mt-1 font-mono text-2xl font-semibold tabular-nums ${
                   metrics.attentionEvents.length > 0
-                    ? "text-amber-700 dark:text-amber-400"
-                    : "text-emerald-700 dark:text-emerald-400"
+                    ? "text-amber-700 dark:text-peach-300"
+                    : "text-brand-700 dark:text-lime-300"
                 }`}
               >
                 {metrics.attentionEvents.length}
@@ -214,11 +214,11 @@ export function AdminOverviewPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <section
               aria-label="Seat inventory alerts"
-              className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs p-6 flex flex-col justify-between"
+              className="lg:col-span-6 bg-[#FDFDFD] dark:bg-ink-900 border border-brand-700/15 dark:border-ink-800 rounded-xl shadow-xs p-6 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
-                  <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-50">
+                <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-brand-700/10 dark:border-ink-800">
+                  <h2 className="font-display text-base font-semibold text-ink-950 dark:text-[#F1F1F2]">
                     Inventory alerts
                   </h2>
                   <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -232,7 +232,7 @@ export function AdminOverviewPage() {
                     All upcoming events have healthy seat capacity.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-slate-100 dark:divide-slate-800 mt-1">
+                  <ul className="divide-y divide-brand-700/10 dark:divide-ink-800 mt-1">
                     {metrics.attentionEvents.map((event) => {
                       const soldOut = event.seats === 0;
                       const busy = restockingId === event.id;
@@ -242,16 +242,19 @@ export function AdminOverviewPage() {
                           className="py-3.5 flex items-center justify-between gap-4"
                         >
                           <div className="min-w-0">
-                            <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                            <p className="text-sm font-medium text-ink-950 dark:text-[#F1F1F2] truncate">
                               {event.name}
                             </p>
                             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
-                              <span className="font-mono">{event.code}</span> ·{" "}
+                              <span className="font-mono text-brand-700 dark:text-brand-400">
+                                {event.code}
+                              </span>{" "}
+                              ·{" "}
                               <span
                                 className={
                                   soldOut
                                     ? "font-semibold text-red-700 dark:text-red-400"
-                                    : "font-semibold text-amber-700 dark:text-amber-400"
+                                    : "font-semibold text-amber-700 dark:text-peach-300"
                                 }
                               >
                                 {soldOut
@@ -265,7 +268,7 @@ export function AdminOverviewPage() {
                             type="button"
                             disabled={busy}
                             onClick={() => handleQuickRestock(event, 25)}
-                            className="min-h-9 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                            className="min-h-9 px-3 py-1.5 rounded-lg border border-brand-700/25 dark:border-ink-700 text-xs font-medium text-brand-700 dark:text-lime-300 hover:bg-brand-50 dark:hover:bg-ink-800 disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                           >
                             {busy ? "Adding..." : "+25 seats"}
                           </button>
@@ -276,10 +279,10 @@ export function AdminOverviewPage() {
                 )}
               </div>
 
-              <div className="pt-4 mt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="pt-4 mt-2 border-t border-brand-700/10 dark:border-ink-800">
                 <Link
                   to="/admin"
-                  className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline underline-offset-4"
+                  className="text-xs font-medium text-brand-700 dark:text-brand-400 hover:text-brand-800 dark:hover:text-lime-300 underline underline-offset-4"
                 >
                   Open full event inventory table
                 </Link>
@@ -288,10 +291,10 @@ export function AdminOverviewPage() {
 
             <section
               aria-label="Upcoming schedule"
-              className="lg:col-span-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs p-6"
+              className="lg:col-span-6 bg-[#FDFDFD] dark:bg-ink-900 border border-brand-700/15 dark:border-ink-800 rounded-xl shadow-xs p-6"
             >
-              <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
-                <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-50">
+              <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-brand-700/10 dark:border-ink-800">
+                <h2 className="font-display text-base font-semibold text-ink-950 dark:text-[#F1F1F2]">
                   Next on the schedule
                 </h2>
                 <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -304,14 +307,14 @@ export function AdminOverviewPage() {
                   No upcoming events scheduled yet.
                 </p>
               ) : (
-                <ul className="divide-y divide-slate-100 dark:divide-slate-800 mt-1">
+                <ul className="divide-y divide-brand-700/10 dark:divide-ink-800 mt-1">
                   {metrics.nextSchedule.map((event) => (
                     <li
                       key={event.id}
                       className="py-3.5 flex items-baseline justify-between gap-4"
                     >
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                        <p className="text-sm font-medium text-ink-950 dark:text-[#F1F1F2] truncate">
                           {event.name}
                         </p>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
@@ -322,7 +325,7 @@ export function AdminOverviewPage() {
                         </p>
                       </div>
                       <div className="text-right shrink-0">
-                        <span className="block font-mono text-xs font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+                        <span className="block font-mono text-xs font-semibold text-brand-700 dark:text-lime-300 tabular-nums">
                           {event.seats} seats
                         </span>
                         <span className="block font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -339,10 +342,10 @@ export function AdminOverviewPage() {
           {metrics.categoryRows.length > 0 && (
             <section
               aria-label="Category inventory breakdown"
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs p-6"
+              className="bg-[#FDFDFD] dark:bg-ink-900 border border-brand-700/15 dark:border-ink-800 rounded-xl shadow-xs p-6"
             >
-              <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
-                <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-50">
+              <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-brand-700/10 dark:border-ink-800">
+                <h2 className="font-display text-base font-semibold text-ink-950 dark:text-[#F1F1F2]">
                   Category capacity and pricing
                 </h2>
                 <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -353,7 +356,7 @@ export function AdminOverviewPage() {
               <div className="overflow-x-auto mt-3">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
+                    <tr className="border-b border-brand-700/15 dark:border-ink-800 text-xs font-medium text-slate-500 dark:text-slate-400">
                       <th className="py-2.5 pr-4">Category</th>
                       <th className="py-2.5 px-4 text-right">Events</th>
                       <th className="py-2.5 px-4 text-right">Avg. Price</th>
@@ -364,13 +367,13 @@ export function AdminOverviewPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                  <tbody className="divide-y divide-brand-700/10 dark:divide-ink-800 text-sm">
                     {metrics.categoryRows.map((row) => (
                       <tr
                         key={row.category}
-                        className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
+                        className="hover:bg-brand-50/50 dark:hover:bg-ink-800/40 transition-colors"
                       >
-                        <td className="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">
+                        <td className="py-3 pr-4 font-medium text-ink-950 dark:text-[#F1F1F2]">
                           {row.label}
                         </td>
                         <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
@@ -379,11 +382,11 @@ export function AdminOverviewPage() {
                         <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                           {formatCurrency(row.avgPrice)}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-900 dark:text-slate-100 font-medium">
+                        <td className="py-3 px-4 text-right font-mono tabular-nums text-ink-950 dark:text-[#F1F1F2] font-medium">
                           {row.seats}
                         </td>
                         <td className="py-3 px-4">
-                          <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                          <div className="h-2 rounded-full bg-brand-100/80 dark:bg-ink-800 overflow-hidden">
                             <motion.div
                               initial={{ scaleX: 0 }}
                               animate={{
@@ -394,11 +397,11 @@ export function AdminOverviewPage() {
                                 ease: [0.16, 1, 0.3, 1],
                               }}
                               style={{ transformOrigin: "left center" }}
-                              className="h-full bg-blue-700 dark:bg-blue-500 rounded-full"
+                              className="h-full bg-brand-700 dark:bg-brand-400 rounded-full"
                             />
                           </div>
                         </td>
-                        <td className="py-3 pl-4 text-right font-mono tabular-nums text-slate-900 dark:text-slate-100">
+                        <td className="py-3 pl-4 text-right font-mono tabular-nums text-ink-950 dark:text-[#F1F1F2]">
                           {formatCurrency(row.value)}
                         </td>
                       </tr>

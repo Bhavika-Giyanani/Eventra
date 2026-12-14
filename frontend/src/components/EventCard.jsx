@@ -7,11 +7,11 @@ import {
 } from "../utils/format";
 
 const CATEGORY_ACCENTS = {
-  concert: "bg-indigo-600 dark:bg-indigo-500",
-  conference: "bg-blue-700 dark:bg-blue-500",
-  sports: "bg-emerald-600 dark:bg-emerald-500",
-  theatre: "bg-amber-600 dark:bg-amber-500",
-  other: "bg-slate-500 dark:bg-slate-400",
+  concert: "bg-brand-700 dark:bg-lime-300",
+  conference: "bg-brand-400",
+  sports: "bg-brand-500 dark:bg-lime-400",
+  theatre: "bg-peach-300",
+  other: "bg-slate-400 dark:bg-slate-500",
 };
 
 const monthFormatter = new Intl.DateTimeFormat("en-IN", { month: "short" });
@@ -33,7 +33,7 @@ export function EventCard({ event, onBook, index = 0 }) {
   const lowSeats = !soldOut && event.seats <= 15;
   const dateBadge = getDateBadge(event.dateTime);
   const accentBar =
-    CATEGORY_ACCENTS[event.category] || "bg-slate-500 dark:bg-slate-400";
+    CATEGORY_ACCENTS[event.category] || "bg-slate-400 dark:bg-slate-500";
 
   const buttonLabel = started
     ? "Event started"
@@ -57,7 +57,7 @@ export function EventCard({ event, onBook, index = 0 }) {
         delay: Math.min(index * 0.04, 0.2),
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="group overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex flex-col justify-between transition-[border-color,box-shadow] duration-200 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md dark:hover:shadow-black/30"
+      className="group overflow-hidden bg-[#FDFDFD] dark:bg-ink-900 border border-brand-700/15 dark:border-ink-800 rounded-xl flex flex-col justify-between transition-[border-color,box-shadow] duration-200 hover:border-brand-700/35 dark:hover:border-brand-400/40 hover:shadow-md dark:hover:shadow-black/40"
     >
       <div className={`h-1 w-full ${accentBar}`} aria-hidden="true" />
 
@@ -66,19 +66,19 @@ export function EventCard({ event, onBook, index = 0 }) {
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-2">
-                <span className="font-mono font-medium text-slate-700 dark:text-slate-300">
+                <span className="font-mono font-medium text-brand-700 dark:text-brand-400">
                   {event.code}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="text-slate-300 dark:text-slate-600"
+                  className="text-slate-300 dark:text-ink-700"
                 >
                   ·
                 </span>
                 <span>{CATEGORY_LABELS[event.category] || event.category}</span>
               </div>
 
-              <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-50 leading-snug">
+              <h2 className="font-display text-lg font-semibold text-ink-950 dark:text-[#F1F1F2] leading-snug">
                 {event.name}
               </h2>
             </div>
@@ -86,12 +86,12 @@ export function EventCard({ event, onBook, index = 0 }) {
             {dateBadge && (
               <div
                 aria-hidden="true"
-                className="shrink-0 min-w-12 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 px-2.5 py-1.5 text-center"
+                className="shrink-0 min-w-12 rounded-lg border border-brand-700/15 dark:border-ink-700 bg-brand-50/75 dark:bg-ink-800/80 px-2.5 py-1.5 text-center"
               >
-                <span className="block text-[10px] font-semibold tracking-wider text-slate-500 dark:text-slate-400 leading-none">
+                <span className="block text-[10px] font-semibold tracking-wider text-brand-700 dark:text-brand-400 leading-none">
                   {dateBadge.month}
                 </span>
-                <span className="mt-1 block font-mono text-base font-bold text-slate-900 dark:text-slate-100 leading-none tabular-nums">
+                <span className="mt-1 block font-mono text-base font-bold text-ink-950 dark:text-[#F1F1F2] leading-none tabular-nums">
                   {dateBadge.day}
                 </span>
               </div>
@@ -103,7 +103,7 @@ export function EventCard({ event, onBook, index = 0 }) {
               <dt className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
                 Venue
               </dt>
-              <dd className="text-right text-slate-800 dark:text-slate-200 font-medium truncate">
+              <dd className="text-right text-ink-950 dark:text-slate-200 font-medium truncate">
                 {event.venue}
               </dd>
             </div>
@@ -111,7 +111,7 @@ export function EventCard({ event, onBook, index = 0 }) {
               <dt className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
                 Date
               </dt>
-              <dd className="text-right text-slate-800 dark:text-slate-200 tabular-nums">
+              <dd className="text-right text-ink-950 dark:text-slate-200 tabular-nums">
                 {formatDateTime(event.dateTime)}
               </dd>
             </div>
@@ -124,8 +124,8 @@ export function EventCard({ event, onBook, index = 0 }) {
                   soldOut
                     ? "text-red-700 dark:text-red-400"
                     : lowSeats
-                      ? "text-amber-700 dark:text-amber-400"
-                      : "text-emerald-700 dark:text-emerald-400"
+                      ? "text-amber-700 dark:text-peach-300"
+                      : "text-brand-700 dark:text-lime-300"
                 }`}
               >
                 {seatsText}
@@ -134,12 +134,12 @@ export function EventCard({ event, onBook, index = 0 }) {
           </dl>
         </div>
 
-        <div className="mt-6 pt-4 border-t border-dashed border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div className="mt-6 pt-4 border-t border-dashed border-brand-700/15 dark:border-ink-800 flex items-center justify-between gap-4">
           <div>
             <span className="block text-xs text-slate-500 dark:text-slate-400">
               Per ticket
             </span>
-            <span className="font-mono text-lg font-semibold text-slate-900 dark:text-slate-50 tabular-nums">
+            <span className="font-mono text-lg font-semibold text-ink-950 dark:text-[#F1F1F2] tabular-nums">
               {formatCurrency(event.price)}
             </span>
           </div>
@@ -148,7 +148,7 @@ export function EventCard({ event, onBook, index = 0 }) {
             type="button"
             disabled={unavailable}
             onClick={() => onBook(event)}
-            className="min-h-10 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer bg-blue-700 dark:bg-blue-600 text-white hover:bg-blue-800 dark:hover:bg-blue-500 disabled:bg-slate-100 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-500"
+            className="min-h-10 px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer bg-brand-700 hover:bg-brand-800 text-white dark:bg-lime-300 dark:hover:bg-lime-400 dark:text-ink-950 disabled:bg-slate-100 dark:disabled:bg-ink-800 disabled:text-slate-400 dark:disabled:text-slate-500 disabled:font-medium disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 dark:focus-visible:outline-lime-300"
           >
             {buttonLabel}
           </button>

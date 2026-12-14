@@ -8,7 +8,7 @@ import {
 } from "../utils/format";
 
 const FIELD_INPUT_CLASS =
-  "w-full min-h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-700 dark:focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-700/20 dark:focus:ring-blue-500/25 transition-colors";
+  "w-full min-h-10 rounded-lg border border-slate-300 dark:border-ink-700 bg-[#FDFDFD] dark:bg-ink-950 px-3 py-2 text-sm text-ink-950 dark:text-[#F1F1F2] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-brand-700 dark:focus:border-lime-300 focus:outline-none focus:ring-2 focus:ring-brand-700/20 dark:focus:ring-lime-300/20 transition-colors";
 
 function buildInitialState(event) {
   if (!event) {
@@ -107,7 +107,7 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
       onClick={(e) => {
         if (e.target === e.currentTarget && !submitting) onClose();
       }}
-      className="fixed inset-0 z-40 bg-slate-950/60 dark:bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-40 bg-ink-950/60 dark:bg-ink-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
     >
       <motion.div
         role="dialog"
@@ -117,19 +117,19 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 8 }}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-lg overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl my-8"
+        className="w-full max-w-lg overflow-hidden bg-[#FDFDFD] dark:bg-ink-900 border border-brand-700/15 dark:border-ink-800 rounded-xl shadow-2xl my-8"
       >
         <div
-          className="h-1 w-full bg-blue-700 dark:bg-blue-500"
+          className="h-1 w-full bg-brand-700 dark:bg-lime-300"
           aria-hidden="true"
         />
 
         <div className="p-6">
-          <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex items-start justify-between gap-4 pb-4 border-b border-brand-700/10 dark:border-ink-800">
             <div>
               <h2
                 id="event-form-title"
-                className="font-display text-xl font-semibold text-slate-900 dark:text-slate-50"
+                className="font-display text-xl font-semibold text-ink-950 dark:text-[#F1F1F2]"
               >
                 {isEditing ? "Edit event" : "Add new event"}
               </h2>
@@ -144,7 +144,7 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
               onClick={onClose}
               disabled={submitting}
               aria-label="Close event form"
-              className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-ink-950 dark:hover:text-[#F1F1F2] hover:bg-brand-50 dark:hover:bg-ink-800 transition-colors cursor-pointer"
             >
               ×
             </button>
@@ -303,14 +303,14 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
                 type="button"
                 onClick={onClose}
                 disabled={submitting}
-                className="min-h-10 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="min-h-10 px-4 py-2 rounded-lg border border-slate-300 dark:border-ink-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-ink-800 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-10 px-5 py-2 rounded-lg bg-blue-700 dark:bg-blue-600 text-white text-sm font-medium hover:bg-blue-800 dark:hover:bg-blue-500 disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="min-h-10 px-5 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white dark:bg-lime-300 dark:hover:bg-lime-400 dark:text-ink-950 text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 {submitting
                   ? "Saving..."

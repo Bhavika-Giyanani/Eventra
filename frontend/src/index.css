@@ -2,23 +2,47 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Incubyte official typography (incubyte.co): Fraunces + Inclusive Sans */
+  --font-brand: "Fraunces", ui-serif, Georgia, serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inclusive Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Incubyte brand color palette (incubyte.co) */
+  --color-brand-50: #ebfff6;
+  --color-brand-100: #d1f7e7;
+  --color-brand-200: #a3ebd0;
+  --color-brand-400: #5dc6d6;
+  --color-brand-500: #027a6a;
+  --color-brand-600: #016155;
+  --color-brand-700: #014d43;
+  --color-brand-800: #013b33;
+  --color-brand-900: #012b25;
+
+  --color-lime-300: #d3fe73;
+  --color-lime-400: #cbdf7a;
+
+  /* Forest-teal dark mode surfaces harmonized with #014D43 */
+  --color-ink-950: #031412;
+  --color-ink-900: #071f1c;
+  --color-ink-800: #0d2e2a;
+  --color-ink-700: #17443e;
+
+  --color-peach-300: #ffbc7d;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #f6fbf8;
+    color: #031412;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   html.dark {
-    background-color: #020617;
-    color: #f1f5f9;
+    background-color: #031412;
+    color: #f1f1f2;
   }
 
   h1,
