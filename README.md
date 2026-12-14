@@ -21,6 +21,50 @@ User:  user@example.com  / Password123@
 
 These accounts and eight upcoming events can be created with `npm run seed:demo` in the backend directory.
 
+## Screenshots
+
+### Application splash screen
+
+![Eventra splash screen](screenshots/Splash_Screen.png)
+
+The branded session launch screen introduces Eventra as a live event ticketing workspace and provides a quick skip option.
+
+### Authentication
+
+![Eventra login page](screenshots/Login_Page.png)
+
+The login experience includes the sign-in form, password visibility control, evaluator quick-login buttons, and clear links to create an account.
+
+### Event discovery
+
+![Eventra upcoming events page](screenshots/Events_Page.png)
+
+Users can browse upcoming events, filter by category or search criteria, inspect real-time seat availability, and start booking from individual event cards.
+
+### Ticket booking
+
+![Eventra booking modal](screenshots/Booking_Modal.png)
+
+The booking dialog shows event details and available seats, lets users change the ticket quantity, and calculates the total payable amount before confirmation.
+
+### My bookings
+
+![Eventra bookings page](screenshots/Bookings_Page.png)
+
+The My Bookings page summarizes confirmed, cancelled, and active bookings. It also supports booking-status filters and cancellation of confirmed upcoming reservations.
+
+### Administrator overview
+
+![Eventra admin overview](screenshots/Admin_Overview_Page.png)
+
+The admin overview displays inventory metrics, low-seat and sold-out alerts, quick restocking actions, category inventory, and the next event schedule.
+
+### Event management
+
+![Eventra admin event management](screenshots/Admin_Page.png)
+
+Administrators can create and edit events, add seats, delete listings, and review seat distribution and event details from the management table.
+
 ## Features
 
 ### User features
