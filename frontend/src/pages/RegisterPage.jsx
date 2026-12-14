@@ -6,7 +6,7 @@ import { useAuth } from "../context/authContext";
 const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
 
 const INPUT_CLASS =
-  "w-full min-h-11 rounded-lg border border-slate-300 dark:border-ink-700 bg-[#FDFDFD] dark:bg-ink-950 px-3.5 py-2.5 text-sm text-ink-950 dark:text-[#F1F1F2] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-brand-700 dark:focus:border-lime-300 focus:outline-none focus:ring-2 focus:ring-brand-700/20 dark:focus:ring-lime-300/20 transition-colors";
+  "w-full min-h-11 rounded-lg border border-cream-300 dark:border-obsidian-700 bg-white dark:bg-obsidian-800 px-3.5 py-2.5 text-sm text-[#191816] dark:text-[#f3f4f6] placeholder:text-[#857e75] dark:placeholder:text-neutral-500 focus:border-amber-brand dark:focus:border-electric-lime focus:outline-none focus:ring-2 focus:ring-amber-brand/20 dark:focus:ring-electric-lime/20 transition-colors";
 
 export function RegisterPage() {
   const { register } = useAuth();
@@ -68,7 +68,7 @@ export function RegisterPage() {
       {error && (
         <div
           role="alert"
-          className="mb-5 rounded-lg border border-red-200 dark:border-red-800/70 bg-red-50 dark:bg-red-950/50 px-3.5 py-2.5 text-sm text-red-800 dark:text-red-200"
+          className="mb-5 rounded-lg border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 px-3.5 py-2.5 text-sm text-red-800 dark:text-red-300"
         >
           {error}
         </div>
@@ -78,7 +78,7 @@ export function RegisterPage() {
         <div>
           <label
             htmlFor="register-name"
-            className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+            className="block text-sm font-medium text-[#57534e] dark:text-neutral-300 mb-1.5"
           >
             Full name
           </label>
@@ -97,7 +97,7 @@ export function RegisterPage() {
         <div>
           <label
             htmlFor="register-email"
-            className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+            className="block text-sm font-medium text-[#57534e] dark:text-neutral-300 mb-1.5"
           >
             Email
           </label>
@@ -117,14 +117,14 @@ export function RegisterPage() {
           <div className="flex items-center justify-between mb-1.5">
             <label
               htmlFor="register-password"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+              className="block text-sm font-medium text-[#57534e] dark:text-neutral-300"
             >
               Password
             </label>
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="text-xs font-medium text-brand-700 dark:text-brand-400 hover:text-brand-800 dark:hover:text-lime-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 dark:focus-visible:outline-lime-300 rounded-sm"
+              className="text-xs font-semibold text-amber-brand-hover hover:text-amber-ink dark:text-electric-lime dark:hover:text-electric-lime-hover cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-brand dark:focus-visible:outline-electric-lime rounded-sm"
             >
               {showPassword ? "Hide" : "Show"}
             </button>
@@ -144,17 +144,17 @@ export function RegisterPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full min-h-11 px-4 py-2.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white dark:bg-lime-300 dark:hover:bg-lime-400 dark:text-ink-950 text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 dark:focus-visible:outline-lime-300"
+          className="w-full min-h-11 px-4 py-2.5 rounded-lg bg-amber-brand hover:bg-amber-brand-hover text-white dark:bg-electric-lime dark:hover:bg-electric-lime-hover dark:text-black text-sm font-bold disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-brand dark:focus-visible:outline-electric-lime"
         >
           {submitting ? "Creating account..." : "Create account"}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-6 text-center text-sm text-[#57534e] dark:text-neutral-400">
         Already have an account?{" "}
         <Link
           to="/login"
-          className="font-medium text-brand-700 dark:text-brand-400 hover:text-brand-800 dark:hover:text-lime-300 underline underline-offset-4"
+          className="font-semibold text-amber-brand-hover hover:text-amber-ink dark:text-electric-lime dark:hover:text-electric-lime-hover underline underline-offset-4"
         >
           Sign in
         </Link>

@@ -6,17 +6,17 @@ import { BrandLogo } from "./BrandLogo";
 import { ThemeToggle } from "./ThemeToggle";
 
 const desktopNavLinkClass = ({ isActive }) =>
-  `whitespace-nowrap shrink-0 text-sm font-medium py-1 border-b-2 transition-colors duration-150 ${
+  `whitespace-nowrap shrink-0 text-sm font-semibold py-1 border-b-2 transition-colors duration-150 ${
     isActive
-      ? "border-brand-700 dark:border-lime-300 text-brand-700 dark:text-lime-300 font-semibold"
-      : "border-transparent text-slate-600 dark:text-slate-300 hover:text-brand-700 dark:hover:text-white hover:border-brand-700/30 dark:hover:border-brand-400/50"
+      ? "border-amber-brand dark:border-electric-lime text-amber-brand dark:text-electric-lime"
+      : "border-transparent text-[#57534e] dark:text-neutral-400 hover:text-[#191816] dark:hover:text-white hover:border-cream-300 dark:hover:border-obsidian-600"
   }`;
 
 const mobileNavLinkClass = ({ isActive }) =>
-  `flex items-center justify-between w-full min-h-11 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 ${
+  `flex items-center justify-between w-full min-h-11 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-colors duration-150 ${
     isActive
-      ? "bg-brand-50 dark:bg-brand-700/35 text-brand-700 dark:text-lime-300 font-semibold"
-      : "text-slate-700 dark:text-slate-200 hover:bg-brand-50/60 dark:hover:bg-ink-800 hover:text-brand-700 dark:hover:text-white"
+      ? "bg-amber-soft/75 dark:bg-electric-lime/12 text-amber-ink dark:text-electric-lime"
+      : "text-[#57534e] dark:text-neutral-300 hover:bg-cream-100 dark:hover:bg-obsidian-800 hover:text-[#191816] dark:hover:text-white"
   }`;
 
 export function Navbar() {
@@ -62,12 +62,12 @@ export function Navbar() {
   const closeMenu = () => setMobileMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-30 bg-[#FDFDFD]/95 dark:bg-ink-900/95 backdrop-blur-sm border-b border-brand-700/12 dark:border-ink-800 transition-colors">
+    <header className="sticky top-0 z-30 bg-cream-50/90 dark:bg-[#0f1116]/90 backdrop-blur-md border-b border-cream-200 dark:border-[#222733] transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 md:gap-8">
         <Link
           to={isAdmin ? "/admin/overview" : "/events"}
           onClick={closeMenu}
-          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-700 dark:focus-visible:outline-lime-300 rounded-lg"
+          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-brand dark:focus-visible:outline-electric-lime rounded-lg"
         >
           <BrandLogo size="md" />
         </Link>
@@ -91,7 +91,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={handleLogout}
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 min-h-10 text-sm font-medium text-brand-700 dark:text-[#F1F1F2] bg-[#FDFDFD] dark:bg-ink-900 border border-brand-700/25 dark:border-ink-700 rounded-lg hover:bg-brand-50 dark:hover:bg-ink-800 hover:border-brand-700/40 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 dark:focus-visible:outline-lime-300"
+            className="hidden md:inline-flex items-center justify-center px-4 py-2 min-h-10 text-sm font-semibold text-[#191816] dark:text-neutral-200 bg-white dark:bg-obsidian-900 border border-cream-200 dark:border-obsidian-700 rounded-lg hover:bg-cream-100 dark:hover:bg-obsidian-800 hover:border-cream-300 dark:hover:border-obsidian-600 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-brand dark:focus-visible:outline-electric-lime"
           >
             Sign out
           </button>
@@ -104,7 +104,7 @@ export function Navbar() {
             aria-label={
               mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
             }
-            className="md:hidden min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg border border-brand-700/20 dark:border-ink-700 bg-[#FDFDFD] dark:bg-ink-900 text-brand-700 dark:text-[#F1F1F2] hover:bg-brand-50 dark:hover:bg-ink-800 transition-colors duration-150 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 dark:focus-visible:outline-lime-300"
+            className="md:hidden min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg border border-cream-200 dark:border-obsidian-700 bg-white dark:bg-obsidian-900 text-[#191816] dark:text-neutral-200 hover:bg-cream-100 dark:hover:bg-obsidian-800 transition-colors duration-150 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-brand dark:focus-visible:outline-electric-lime"
           >
             {mobileMenuOpen ? (
               <svg
@@ -151,7 +151,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden overflow-hidden border-t border-brand-700/12 dark:border-ink-800 bg-[#FDFDFD] dark:bg-ink-900 shadow-lg"
+            className="md:hidden overflow-hidden border-t border-cream-200 dark:border-[#222733] bg-white dark:bg-obsidian-900 shadow-lg"
           >
             <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 space-y-4">
               <nav aria-label="Mobile navigation" className="space-y-1">
@@ -168,15 +168,15 @@ export function Navbar() {
                 ))}
               </nav>
 
-              <div className="pt-3 border-t border-brand-700/12 dark:border-ink-800 space-y-3">
+              <div className="pt-3 border-t border-cream-200 dark:border-obsidian-700 space-y-3">
                 {user?.email && (
                   <div className="px-1">
                     {user.name && (
-                      <p className="text-sm font-medium text-ink-950 dark:text-[#F1F1F2] truncate">
+                      <p className="text-sm font-semibold text-[#191816] dark:text-[#f3f4f6] truncate">
                         {user.name}
                       </p>
                     )}
-                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                    <p className="text-xs text-[#857e75] dark:text-neutral-400 truncate">
                       {user.email}
                     </p>
                   </div>
@@ -185,7 +185,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full min-h-11 px-4 py-2.5 text-sm font-medium text-brand-700 dark:text-[#F1F1F2] bg-brand-50/70 dark:bg-ink-800 border border-brand-700/20 dark:border-ink-700 rounded-lg hover:bg-brand-50 dark:hover:bg-ink-700 transition-colors duration-150 cursor-pointer"
+                  className="w-full min-h-11 px-4 py-2.5 text-sm font-semibold text-[#191816] dark:text-neutral-100 bg-cream-100 dark:bg-obsidian-800 border border-cream-200 dark:border-obsidian-700 rounded-lg hover:bg-cream-200/70 dark:hover:bg-obsidian-700 transition-colors duration-150 cursor-pointer"
                 >
                   Sign out
                 </button>

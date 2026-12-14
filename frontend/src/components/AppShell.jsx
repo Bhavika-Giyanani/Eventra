@@ -6,7 +6,7 @@ export function AppShell() {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen bg-[#F6FBF8] dark:bg-ink-950 text-ink-950 dark:text-[#F1F1F2] flex flex-col transition-colors">
+    <div className="min-h-screen bg-cream-50 dark:bg-obsidian-950 text-[#191816] dark:text-[#f3f4f6] flex flex-col transition-colors">
       <Navbar />
       <motion.main
         key={location.pathname}

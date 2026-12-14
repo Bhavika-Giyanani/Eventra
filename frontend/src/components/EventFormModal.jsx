@@ -8,7 +8,7 @@ import {
 } from "../utils/format";
 
 const FIELD_INPUT_CLASS =
-  "w-full min-h-10 rounded-lg border border-slate-300 dark:border-ink-700 bg-[#FDFDFD] dark:bg-ink-950 px-3 py-2 text-sm text-ink-950 dark:text-[#F1F1F2] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-brand-700 dark:focus:border-lime-300 focus:outline-none focus:ring-2 focus:ring-brand-700/20 dark:focus:ring-lime-300/20 transition-colors";
+  "w-full min-h-10 rounded-lg border border-cream-300 dark:border-obsidian-700 bg-white dark:bg-obsidian-800 px-3 py-2 text-sm text-[#191816] dark:text-[#f3f4f6] placeholder:text-[#857e75] dark:placeholder:text-neutral-500 focus:border-amber-brand dark:focus:border-electric-lime focus:outline-none focus:ring-2 focus:ring-amber-brand/20 dark:focus:ring-electric-lime/20 transition-colors";
 
 function buildInitialState(event) {
   if (!event) {
@@ -107,7 +107,7 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
       onClick={(e) => {
         if (e.target === e.currentTarget && !submitting) onClose();
       }}
-      className="fixed inset-0 z-40 bg-ink-950/60 dark:bg-ink-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-40 bg-black/55 dark:bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
     >
       <motion.div
         role="dialog"
@@ -117,23 +117,23 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 8 }}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-lg overflow-hidden bg-[#FDFDFD] dark:bg-ink-900 border border-brand-700/15 dark:border-ink-800 rounded-xl shadow-2xl my-8"
+        className="w-full max-w-lg overflow-hidden bg-white dark:bg-obsidian-900 border border-cream-200 dark:border-obsidian-700 rounded-xl shadow-2xl my-8"
       >
         <div
-          className="h-1 w-full bg-brand-700 dark:bg-lime-300"
+          className="h-1 w-full bg-amber-brand dark:bg-electric-lime"
           aria-hidden="true"
         />
 
         <div className="p-6">
-          <div className="flex items-start justify-between gap-4 pb-4 border-b border-brand-700/10 dark:border-ink-800">
+          <div className="flex items-start justify-between gap-4 pb-4 border-b border-cream-200 dark:border-obsidian-700">
             <div>
               <h2
                 id="event-form-title"
-                className="font-display text-xl font-semibold text-ink-950 dark:text-[#F1F1F2]"
+                className="font-display text-xl font-bold text-[#191816] dark:text-[#f3f4f6]"
               >
                 {isEditing ? "Edit event" : "Add new event"}
               </h2>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-[#857e75] dark:text-neutral-400">
                 {isEditing
                   ? "Update schedule or pricing. Use Add Seats to adjust ticket inventory."
                   : "Publish a new upcoming event for users to search and book."}
@@ -144,7 +144,7 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
               onClick={onClose}
               disabled={submitting}
               aria-label="Close event form"
-              className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-ink-950 dark:hover:text-[#F1F1F2] hover:bg-brand-50 dark:hover:bg-ink-800 transition-colors cursor-pointer"
+              className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg text-[#857e75] dark:text-neutral-400 hover:text-[#191816] dark:hover:text-white hover:bg-cream-100 dark:hover:bg-obsidian-800 transition-colors cursor-pointer"
             >
               ×
             </button>
@@ -164,7 +164,7 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
               <div>
                 <label
                   htmlFor="event-code"
-                  className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1"
+                  className="block text-xs font-medium text-[#57534e] dark:text-neutral-300 mb-1"
                 >
                   Event code
                 </label>
@@ -182,7 +182,7 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
               <div>
                 <label
                   htmlFor="event-category"
-                  className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1"
+                  className="block text-xs font-medium text-[#57534e] dark:text-neutral-300 mb-1"
                 >
                   Category
                 </label>
@@ -205,7 +205,7 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
             <div>
               <label
                 htmlFor="event-name"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1"
+                className="block text-xs font-medium text-[#57534e] dark:text-neutral-300 mb-1"
               >
                 Event name
               </label>
@@ -223,7 +223,7 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
             <div>
               <label
                 htmlFor="event-venue"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1"
+                className="block text-xs font-medium text-[#57534e] dark:text-neutral-300 mb-1"
               >
                 Venue
               </label>
@@ -242,7 +242,7 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
               <div>
                 <label
                   htmlFor="event-datetime"
-                  className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1"
+                  className="block text-xs font-medium text-[#57534e] dark:text-neutral-300 mb-1"
                 >
                   Date and time
                 </label>
@@ -259,7 +259,7 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
               <div>
                 <label
                   htmlFor="event-price"
-                  className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1"
+                  className="block text-xs font-medium text-[#57534e] dark:text-neutral-300 mb-1"
                 >
                   Ticket price (₹)
                 </label>
@@ -281,7 +281,7 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
               <div>
                 <label
                   htmlFor="event-seats"
-                  className="block text-xs font-medium text-slate-700 dark:text-slate-200 mb-1"
+                  className="block text-xs font-medium text-[#57534e] dark:text-neutral-300 mb-1"
                 >
                   Initial seats
                 </label>
@@ -303,14 +303,14 @@ function EventFormDialogContent({ event, onClose, onSaved }) {
                 type="button"
                 onClick={onClose}
                 disabled={submitting}
-                className="min-h-10 px-4 py-2 rounded-lg border border-slate-300 dark:border-ink-700 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-ink-800 transition-colors cursor-pointer"
+                className="min-h-10 px-4 py-2 rounded-lg border border-cream-300 dark:border-obsidian-700 text-sm font-medium text-[#57534e] dark:text-neutral-200 hover:bg-cream-100 dark:hover:bg-obsidian-800 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-10 px-5 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white dark:bg-lime-300 dark:hover:bg-lime-400 dark:text-ink-950 text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="min-h-10 px-5 py-2 rounded-lg bg-amber-brand hover:bg-amber-brand-hover text-white dark:bg-electric-lime dark:hover:bg-electric-lime-hover dark:text-black text-sm font-bold disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 {submitting
                   ? "Saving..."

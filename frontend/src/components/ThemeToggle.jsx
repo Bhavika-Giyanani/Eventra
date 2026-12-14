@@ -13,7 +13,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg border border-brand-700/20 dark:border-ink-700 bg-[#FDFDFD] dark:bg-ink-900 text-brand-700 dark:text-lime-300 hover:bg-brand-50 dark:hover:bg-ink-800 transition-colors duration-150 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 dark:focus-visible:outline-lime-300"
+      className="min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg border border-cream-200 dark:border-obsidian-700 bg-white dark:bg-obsidian-900 text-amber-brand dark:text-electric-lime hover:bg-cream-100 dark:hover:bg-obsidian-800 transition-colors duration-150 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-brand dark:focus-visible:outline-electric-lime"
     >
       {isDark ? (
         <svg

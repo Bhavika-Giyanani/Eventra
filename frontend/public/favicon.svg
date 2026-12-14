@@ -1,14 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-    <defs>
-        <linearGradient id="eventra-incubyte-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#016155" />
-            <stop offset="55%" stop-color="#014D43" />
-            <stop offset="100%" stop-color="#012B25" />
-        </linearGradient>
-    </defs>
-    <rect width="64" height="64" rx="16" fill="url(#eventra-incubyte-bg)" />
-    <rect x="2" y="2" width="60" height="60" rx="14" stroke="#5DC6D6" stroke-opacity="0.4" stroke-width="2" />
-    <path d="M12 22.5C12 20.0147 14.0147 18 16.5 18H47.5C49.9853 18 52 20.0147 52 22.5V27.2C49.3 27.7 47.25 30.05 47.25 32.85C47.25 35.65 49.3 38 52 38.5V41.5C52 43.9853 49.9853 46 47.5 46H16.5C14.0147 46 12 43.9853 12 41.5V38.5C14.7 38 16.75 35.65 16.75 32.85C16.75 30.05 14.7 27.7 12 27.2V22.5Z" fill="#D3FE73" fill-opacity="0.14" stroke="#D3FE73" stroke-width="3.2" stroke-linejoin="round" />
-    <path d="M26 24V40" stroke="#5DC6D6" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="3.2 4.5" />
-    <path d="M33 29H42.5M33 35.5H40" stroke="#EBFFF6" stroke-width="3.2" stroke-linecap="round" />
+    <rect width="64" height="64" rx="14" fill="#ccff00" />
+    <path d="M12 22.5C12 20.0147 14.0147 18 16.5 18H47.5C49.9853 18 52 20.0147 52 22.5V27.2C49.3 27.7 47.25 30.05 47.25 32.85C47.25 35.65 49.3 38 52 38.5V41.5C52 43.9853 49.9853 46 47.5 46H16.5C14.0147 46 12 43.9853 12 41.5V38.5C14.7 38 16.75 35.65 16.75 32.85C16.75 30.05 14.7 27.7 12 27.2V22.5Z" fill="#10140a" fill-opacity="0.1" stroke="#10140a" stroke-width="3.5" stroke-linejoin="round" />
+    <path d="M26 24V40" stroke="#10140a" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="3 4.5" />
+    <path d="M33 29H42.5M33 35.5H40" stroke="#10140a" stroke-width="3.2" stroke-linecap="round" />
 </svg>

@@ -4,17 +4,14 @@ import { ThemeContext } from "./themeContext";
 const THEME_STORAGE_KEY = "eventra_theme";
 
 function getInitialTheme() {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "dark";
   try {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
   } catch {
     // Ignore storage access errors in restricted contexts.
   }
-  if (window.matchMedia?.("(prefers-color-scheme: dark)")?.matches) {
-    return "dark";
-  }
-  return "light";
+  return "dark";
 }
 
 /**

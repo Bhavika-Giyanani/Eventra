@@ -17,11 +17,31 @@ describe("ThemeProvider and ThemeToggle", () => {
     document.documentElement.style.colorScheme = "";
   });
 
-  it("defaults to light mode and syncs html class and colorScheme", () => {
+  it("defaults to dark mode and syncs html class and colorScheme", () => {
     render(
       <ThemeProvider>
         <ThemeToggle />
       </ThemeProvider>,
+    );
+
+    expect(
+      screen.getByRole("button", { name: /switch to light mode/i }),
+    ).toBeInTheDocument();
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.documentElement.style.colorScheme).toBe("dark");
+    expect(localStorage.getItem("eventra_theme")).toBe("dark");
+  });
+
+  it("toggles between dark and light modes and persists to localStorage", async () => {
+    const user = userEvent.setup();
+    render(
+      <ThemeProvider>
+        <ThemeToggle />
+      </ThemeProvider>,
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: /switch to light mode/i }),
     );
 
     expect(
@@ -30,15 +50,6 @@ describe("ThemeProvider and ThemeToggle", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(false);
     expect(document.documentElement.style.colorScheme).toBe("light");
     expect(localStorage.getItem("eventra_theme")).toBe("light");
-  });
-
-  it("toggles between light and dark modes and persists to localStorage", async () => {
-    const user = userEvent.setup();
-    render(
-      <ThemeProvider>
-        <ThemeToggle />
-      </ThemeProvider>,
-    );
 
     await user.click(
       screen.getByRole("button", { name: /switch to dark mode/i }),
@@ -50,21 +61,10 @@ describe("ThemeProvider and ThemeToggle", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     expect(document.documentElement.style.colorScheme).toBe("dark");
     expect(localStorage.getItem("eventra_theme")).toBe("dark");
-
-    await user.click(
-      screen.getByRole("button", { name: /switch to light mode/i }),
-    );
-
-    expect(
-      screen.getByRole("button", { name: /switch to dark mode/i }),
-    ).toBeInTheDocument();
-    expect(document.documentElement.classList.contains("dark")).toBe(false);
-    expect(document.documentElement.style.colorScheme).toBe("light");
-    expect(localStorage.getItem("eventra_theme")).toBe("light");
   });
 
-  it("restores a persisted dark preference on mount", () => {
-    localStorage.setItem("eventra_theme", "dark");
+  it("restores a persisted light preference on mount", () => {
+    localStorage.setItem("eventra_theme", "light");
 
     render(
       <ThemeProvider>
@@ -73,10 +73,10 @@ describe("ThemeProvider and ThemeToggle", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: /switch to light mode/i }),
+      screen.getByRole("button", { name: /switch to dark mode/i }),
     ).toBeInTheDocument();
-    expect(document.documentElement.classList.contains("dark")).toBe(true);
-    expect(document.documentElement.style.colorScheme).toBe("dark");
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(document.documentElement.style.colorScheme).toBe("light");
   });
 
   it("renders nothing when ThemeToggle is mounted outside ThemeProvider", () => {

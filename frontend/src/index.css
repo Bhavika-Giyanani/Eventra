@@ -2,47 +2,59 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Incubyte official typography (incubyte.co): Fraunces + Inclusive Sans */
-  --font-brand: "Fraunces", ui-serif, Georgia, serif;
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-sans: "Inclusive Sans", ui-sans-serif, system-ui, sans-serif;
+  /* typography: Plus Jakarta Sans + JetBrains Mono */
+  --font-brand: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Incubyte brand color palette (incubyte.co) */
-  --color-brand-50: #ebfff6;
-  --color-brand-100: #d1f7e7;
-  --color-brand-200: #a3ebd0;
-  --color-brand-400: #5dc6d6;
-  --color-brand-500: #027a6a;
-  --color-brand-600: #016155;
-  --color-brand-700: #014d43;
-  --color-brand-800: #013b33;
-  --color-brand-900: #012b25;
+  /* Warm Cream & Amber Gold (Light) + Obsidian & Electric Lime (Dark) */
+  --color-cream-50: #faf8f4;
+  --color-cream-100: #f4efe6;
+  --color-cream-200: #e7e1d5;
+  --color-cream-300: #d3cbbe;
 
-  --color-lime-300: #d3fe73;
-  --color-lime-400: #cbdf7a;
+  --color-amber-brand: #d97706;
+  --color-amber-brand-hover: #b45309;
+  --color-amber-soft: #fef3c7;
+  --color-amber-ink: #92400e;
 
-  /* Forest-teal dark mode surfaces harmonized with #014D43 */
-  --color-ink-950: #031412;
-  --color-ink-900: #071f1c;
-  --color-ink-800: #0d2e2a;
-  --color-ink-700: #17443e;
+  --color-obsidian-950: #0c0e11;
+  --color-obsidian-900: #13161c;
+  --color-obsidian-800: #191d25;
+  --color-obsidian-700: #242934;
+  --color-obsidian-600: #333a49;
 
-  --color-peach-300: #ffbc7d;
+  --color-electric-lime: #ccff00;
+  --color-electric-lime-hover: #b8e600;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #f6fbf8;
-    color: #031412;
+    background-color: #faf8f4;
+    color: #191816;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   html.dark {
-    background-color: #031412;
-    color: #f1f1f2;
+    background-color: #0c0e11;
+    color: #f3f4f6;
+  }
+
+  body {
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  ::selection {
+    background-color: #fef3c7;
+    color: #191816;
+  }
+
+  .dark ::selection {
+    background-color: #ccff00;
+    color: #000000;
   }
 
   h1,
@@ -52,4 +64,22 @@
     font-family: var(--font-display);
     text-wrap: balance;
   }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 150, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 150, 150, 0.42);
 }
